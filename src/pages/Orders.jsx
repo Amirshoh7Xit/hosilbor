@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { STEPS, money, phone } from '../data.js';
 import { useApp } from '../store.jsx';
-import { Btn, Card, Mut, Price, Row, Tag, inp } from '../components/ui.jsx';
+import { Btn, Card, Mut, Price, Reveal, Row, Tag, inp } from '../components/ui.jsx';
 
-function OrderCard({ r }) {
+function OrderCard({ r, i }) {
   const { me, user, act } = useApp();
   const [text, setText] = useState('');
   const farm = me.role === 'fermer';
@@ -13,7 +13,7 @@ function OrderCard({ r }) {
   const send = async e => { e.preventDefault(); if (await act('chat', { id: r.id, text })) setText(''); };
 
   return (
-    <Card>
+    <Reveal i={i}><Card>
       <Row between>
         <h3 className="text-lg font-extrabold">{r.title} · {r.kg} kg</h3>
         <Tag kind={r.status === 'Kutilmoqda' ? 'new' : 'plain'}>{r.status}</Tag>
@@ -51,7 +51,7 @@ function OrderCard({ r }) {
         ))}</div>
       )}
       {r.stars > 0 && <span>Baho: {'★'.repeat(r.stars)}</span>}
-    </Card>
+    </Card></Reveal>
   );
 }
 
@@ -60,7 +60,7 @@ export default function Orders() {
   return (
     <>
       <h2 className="text-2xl font-extrabold">Buyurtmalar</h2>
-      {S.reqs.map(r => <OrderCard key={r.id} r={r} />)}
+      {S.reqs.map((r, n) => <OrderCard key={r.id} r={r} i={n} />)}
       {!S.reqs.length && <Mut>Hali buyurtma yo'q.</Mut>}
     </>
   );

@@ -124,12 +124,12 @@ export default function Admin() {
     <>
       <h2 className="text-2xl font-extrabold">Admin panel</h2>
       <Grid>
-        <Stat label="Hozir saytda" value={S.online.filter(o => o.role !== 'admin').length} />
-        <Stat label="Foydalanuvchi" value={S.users.filter(u => u.role !== 'admin').length} />
-        <Stat label="E'lon" value={S.items.length} />
-        <Stat label="Buyurtma" value={S.reqs.length} />
-        <Stat label="Buyurtma qilingan" value={sum(ok, r => r.kg) + ' kg'} />
-        <Stat label="Buyurtma summasi" value={money(sum(ok, r => r.sum))} />
+        <Stat i={0} label="Hozir saytda" value={S.online.filter(o => o.role !== 'admin').length} />
+        <Stat i={1} label="Foydalanuvchi" value={S.users.filter(u => u.role !== 'admin').length} />
+        <Stat i={2} label="E'lon" value={S.items.length} />
+        <Stat i={3} label="Buyurtma" value={S.reqs.length} />
+        <Stat i={4} label="Buyurtma qilingan" value={sum(ok, r => r.kg) + ' kg'} />
+        <Stat i={5} label="Buyurtma summasi" value={money(sum(ok, r => r.sum))} />
       </Grid>
       <Row>
         {Object.entries(TABS).map(([k, l]) => <Btn key={k} variant={tab === k ? 'solid' : 'outline'} onClick={() => setTab(k)}>{l}</Btn>)}

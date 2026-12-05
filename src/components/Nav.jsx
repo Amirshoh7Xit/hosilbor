@@ -12,7 +12,7 @@ export default function Nav({ p }) {
 
   return (
     <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-1.5 px-4 py-2.5">
-      <button className="mr-auto text-xl font-extrabold text-green-700" onClick={() => go('home')}>🌱 Hosilbor</button>
+      <button className="mr-auto text-xl font-extrabold text-green-700" onClick={() => go('home')}><span className="inline-block animate-float">🌱</span> Hosilbor</button>
       {link('home', 'Bozor')}
       {me ? (
         <>

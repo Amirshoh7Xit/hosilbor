@@ -1,14 +1,14 @@
 import { go } from '../router.js';
 import { money } from '../data.js';
 import { useApp } from '../store.jsx';
-import { Mut, Pic, Price, Stock } from './ui.jsx';
+import { Mut, Pic, Price, Reveal, Stock } from './ui.jsx';
 
-export default function ProductCard({ i }) {
+export default function ProductCard({ i, idx = 0 }) {
   const { me, S, user, rating, act } = useApp();
   return (
-    <div className="relative flex">
+    <Reveal i={idx} className="relative flex">
       <button
-        className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-green-200 bg-white text-left transition hover:-translate-y-1 hover:shadow-lg"
+        className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-green-200 bg-white text-left transition hover:-translate-y-2 hover:shadow-xl [&:hover_img]:scale-110"
         onClick={() => go('item', i.id)}
       >
         <Pic i={i} />
@@ -30,6 +30,6 @@ export default function ProductCard({ i }) {
           {S.favs.includes(i.id) ? '♥' : '♡'}
         </button>
       )}
-    </div>
+    </Reveal>
   );
 }

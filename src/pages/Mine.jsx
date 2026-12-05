@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { STEPS, money, sum } from '../data.js';
 import { useApp } from '../store.jsx';
-import { Btn, Field, Grid, Mut, Pic, Stat, Stock, inp } from '../components/ui.jsx';
+import { Btn, Field, Grid, Mut, Pic, Reveal, Stat, Stock, inp } from '../components/ui.jsx';
 
 // Yozayotgan qiymat saqlanmaguncha qoladi; aks holda serverdagi joriy qoldiq ko'rinadi
 function EditForm({ i }) {
@@ -26,13 +26,13 @@ export default function Mine() {
     <>
       <h2 className="text-2xl font-extrabold">E'lonlarim</h2>
       <Grid>
-        <Stat label="Kutayotgan buyurtma" value={reqs.filter(x => x.status === 'Kutilmoqda').length} />
-        <Stat label="Qabul qilingan savdo" value={money(sum(reqs.filter(x => STEPS.includes(x.status)), x => x.sum))} />
-        <Stat label="Reyting" value={rating(me.id)} />
+        <Stat i={0} label="Kutayotgan buyurtma" value={reqs.filter(x => x.status === 'Kutilmoqda').length} />
+        <Stat i={1} label="Qabul qilingan savdo" value={money(sum(reqs.filter(x => STEPS.includes(x.status)), x => x.sum))} />
+        <Stat i={2} label="Reyting" value={rating(me.id)} />
       </Grid>
       <Grid>
-        {items.map(i => (
-          <div key={i.id} className="overflow-hidden rounded-2xl border border-green-200 bg-white">
+        {items.map((i, n) => (
+          <Reveal key={i.id} i={n}><div className="overflow-hidden rounded-2xl border border-green-200 bg-white">
             <Pic i={i} />
             <div className="flex flex-col gap-1.5 p-3">
               <h3 className="text-lg font-extrabold">{i.title}</h3>
@@ -44,7 +44,7 @@ export default function Mine() {
               <EditForm i={i} />
               <Btn variant="danger" onClick={() => act('del', { id: i.id }, "E'lon o'chirildi")}>O'chirish</Btn>
             </div>
-          </div>
+          </div></Reveal>
         ))}
       </Grid>
       {!items.length && <Mut>Hali e'lon yo'q.</Mut>}

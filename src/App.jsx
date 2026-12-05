@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useRoute, go } from './router.js';
 import { AppProvider, useApp } from './store.jsx';
-import { ErrorBoundary, Mut, Toast } from './components/ui.jsx';
+import { Bg, ErrorBoundary, Mut, Toast } from './components/ui.jsx';
 import Nav from './components/Nav.jsx';
 import Home from './pages/Home.jsx';
 import ItemPage from './pages/ItemPage.jsx';
@@ -39,9 +39,10 @@ function Shell() {
 
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-green-200 bg-white"><Nav p={p} /></header>
+      <Bg />
+      <header className="sticky top-0 z-10 border-b border-green-200 bg-white/90 backdrop-blur"><Nav p={p} /></header>
       <main className="mx-auto flex max-w-5xl flex-col gap-7 px-4 pb-12 pt-7">
-        {ready ? <Page id={route.id} /> : <Mut>Yuklanmoqda…</Mut>}
+        {ready ? <div key={p + (route.id ?? '')} className="flex animate-fade-up flex-col gap-7"><Page id={route.id} /></div> : <Mut>Yuklanmoqda…</Mut>}
       </main>
       <footer className="border-t border-green-200 py-4 text-sm text-slate-500">
         <div className="mx-auto max-w-5xl px-4">

@@ -3,7 +3,7 @@ import { go } from '../router.js';
 import { CAT, NAMES, REG } from '../data.js';
 import { useApp, useDetail } from '../store.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import { Btn, Grid, Mut, Row, inp } from '../components/ui.jsx';
+import { Btn, Grid, Mut, Reveal, Row, inp } from '../components/ui.jsx';
 
 export default function Home() {
   const { me, S, user, filters: f, setFilters } = useApp();
@@ -31,25 +31,25 @@ export default function Home() {
         className="flex flex-col items-start gap-4 rounded-3xl bg-cover bg-center p-7 text-white md:p-14"
         style={{ backgroundImage: "linear-gradient(95deg, rgba(9,34,18,.94) 35%, rgba(9,34,18,.55)), url(/images/fon.jpg)" }}
       >
-        <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">Dalada pishdi. Xaridor shu yerda.</h1>
-        <p className="max-w-xl text-lg text-green-100">Fermer hosilini e'lon qiladi, restoran, do'kon yoki oila to'g'ridan-to'g'ri buyurtma beradi.</p>
-        <div className="flex flex-wrap items-center gap-2.5 font-extrabold text-green-950">
+        <h1 className="animate-fade-up text-4xl font-extrabold leading-tight md:text-5xl">Dalada pishdi. Xaridor shu yerda.</h1>
+        <p className="max-w-xl animate-fade-up text-lg text-green-100 [animation-delay:.15s]">Fermer hosilini e'lon qiladi, restoran, do'kon yoki oila to'g'ridan-to'g'ri buyurtma beradi.</p>
+        <div className="flex animate-fade-up flex-wrap items-center gap-2.5 font-extrabold text-green-950 [animation-delay:.3s]">
           <span className="rounded-full bg-white px-3 py-1.5">🧑‍🌾 Fermer</span>
           <span className="w-8 border-t-[3px] border-dashed border-amber-400" />
           <span className="rounded-full bg-white px-3 py-1.5">🚚 Yetkazish</span>
           <span className="w-8 border-t-[3px] border-dashed border-amber-400" />
           <span className="rounded-full bg-white px-3 py-1.5">🛒 Xaridor</span>
         </div>
-        <Row>
+        <div className="animate-fade-up [animation-delay:.45s]"><Row>
           {!me && <>
             <Btn className="!border-amber-400 !bg-amber-400 !text-amber-950" onClick={() => go('register')}>Ro'yxatdan o'tish</Btn>
             <Btn variant="outline" className="!border-white !text-white hover:!bg-white/10" onClick={() => go('login')}>Kirish</Btn>
           </>}
           {me?.role === 'fermer' && <Btn className="!border-amber-400 !bg-amber-400 !text-amber-950" onClick={() => go('new')}>+ Hosil sotaman</Btn>}
-        </Row>
+        </Row></div>
       </section>
 
-      <section className="flex flex-col gap-3">
+      <Reveal className="flex flex-col gap-3">
         <h2 className="text-2xl font-extrabold">Meva va sabzavotlar</h2>
         <div className="flex gap-3 overflow-x-auto pb-2">
           {Object.keys(NAMES).map(k => (
@@ -58,9 +58,9 @@ export default function Home() {
             </button>
           ))}
         </div>
-      </section>
+      </Reveal>
 
-      <h2 id="market" className="text-2xl font-extrabold">Bozordagi hosil</h2>
+      <Reveal><h2 id="market" className="text-2xl font-extrabold">Bozordagi hosil</h2></Reveal>
       <div className="grid gap-2.5 sm:grid-cols-3">
         <input className={inp} placeholder="Qidirish" aria-label="Qidirish" value={f.q} onChange={e => set({ q: e.target.value })} />
         <select className={inp} aria-label="Hudud" value={f.reg} onChange={e => set({ reg: e.target.value })}>
@@ -82,7 +82,7 @@ export default function Home() {
         )}
       </Row>
       <Grid>
-        {list.map(i => <ProductCard key={i.id} i={i} />)}
+        {list.map((i, n) => <ProductCard key={i.id} i={i} idx={n} />)}
       </Grid>
       {!list.length && <Mut>Mahsulot topilmadi.</Mut>}
     </>
